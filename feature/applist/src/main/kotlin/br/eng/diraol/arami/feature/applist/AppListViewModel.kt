@@ -5,10 +5,12 @@ import androidx.lifecycle.viewModelScope
 import br.eng.diraol.arami.core.domain.model.AppInfo
 import br.eng.diraol.arami.core.domain.usecase.GetInstalledAppsUseCase
 import br.eng.diraol.arami.core.domain.usecase.GetSettingsUseCase
+import br.eng.diraol.arami.core.domain.usecase.HideAppUseCase
 import br.eng.diraol.arami.core.domain.usecase.LaunchAppUseCase
 import br.eng.diraol.arami.core.domain.usecase.SearchAppsUseCase
 import dagger.hilt.android.lifecycle.HiltViewModel
 import kotlinx.coroutines.flow.MutableStateFlow
+import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.combine
 import kotlinx.coroutines.flow.stateIn
@@ -19,6 +21,7 @@ class AppListViewModel @Inject constructor(
     getInstalledApps: GetInstalledAppsUseCase,
     private val searchApps: SearchAppsUseCase,
     private val launchApp: LaunchAppUseCase,
+    private val hideApp: HideAppUseCase,
     getSettings: GetSettingsUseCase,
 ) : ViewModel() {
 
@@ -48,5 +51,11 @@ class AppListViewModel @Inject constructor(
 
     fun onAppClicked(appInfo: AppInfo) {
         launchApp(appInfo)
+    }
+
+    fun onHideApp(appInfo: AppInfo) {
+        viewModelScope.launch {
+            hideApp(appInfo.packageName)
+        }
     }
 }

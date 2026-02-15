@@ -1,7 +1,9 @@
 package br.eng.diraol.arami.feature.applist
 
+import androidx.compose.foundation.ExperimentalFoundationApi
 import androidx.compose.foundation.background
 import androidx.compose.foundation.clickable
+import androidx.compose.foundation.combinedClickable
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.Row
@@ -19,14 +21,18 @@ import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.foundation.text.BasicTextField
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.filled.Search
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.Icon
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.runtime.rememberCoroutineScope
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.graphics.Color
@@ -38,7 +44,9 @@ import androidx.compose.ui.unit.sp
 import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.eng.diraol.arami.core.domain.model.AppInfo
+import br.eng.diraol.arami.core.domain.model.AppListDisplayMode
 import br.eng.diraol.arami.core.ui.components.AlphabetSidebar
+import br.eng.diraol.arami.core.ui.components.AppIcon
 import kotlinx.coroutines.launch
 
 @Composable
@@ -61,6 +69,7 @@ fun AppListScreen(
                 state = state,
                 onSearchQueryChanged = viewModel::onSearchQueryChanged,
                 onAppClicked = viewModel::onAppClicked,
+                onHideApp = viewModel::onHideApp,
                 modifier = modifier,
             )
         }
@@ -72,6 +81,7 @@ private fun AppListContent(
     state: AppListUiState.Success,
     onSearchQueryChanged: (String) -> Unit,
     onAppClicked: (AppInfo) -> Unit,
+    onHideApp: (AppInfo) -> Unit,
     modifier: Modifier = Modifier,
 ) {
     val listState = rememberLazyListState()
@@ -122,7 +132,10 @@ private fun AppListContent(
                     ) { app ->
                         AppListItem(
                             app = app,
+                            displayMode = state.displayMode,
+                            isMonochrome = state.isMonochromeEnabled,
                             onClick = { onAppClicked(app) },
+                            onHide = { onHideApp(app) },
                         )
                     }
                 }
@@ -191,22 +204,58 @@ private fun AppSearchBar(
     }
 }
 
+@OptIn(ExperimentalFoundationApi::class)
 @Composable
 private fun AppListItem(
     app: AppInfo,
+    displayMode: AppListDisplayMode,
+    isMonochrome: Boolean,
     onClick: () -> Unit,
+    onHide: () -> Unit,
     modifier: Modifier = Modifier,
 ) {
-    Text(
-        text = app.label,
-        style = MaterialTheme.typography.bodyLarge.copy(
-            fontSize = 18.sp,
-            fontWeight = FontWeight.Normal,
-        ),
-        color = MaterialTheme.colorScheme.onBackground,
-        modifier = modifier
-            .fillMaxWidth()
-            .clickable(onClick = onClick)
-            .padding(horizontal = 24.dp, vertical = 14.dp),
-    )
+    var showMenu by remember { mutableStateOf(false) }
+
+    Box(modifier = modifier) {
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .combinedClickable(
+                    onClick = onClick,
+                    onLongClick = { showMenu = true },
+                )
+                .padding(horizontal = 24.dp, vertical = 12.dp),
+            verticalAlignment = Alignment.CenterVertically,
+        ) {
+            if (displayMode == AppListDisplayMode.ICON_AND_TEXT) {
+                AppIcon(
+                    packageName = app.packageName,
+                    userHandle = app.userHandle,
+                    isGrayscale = isMonochrome,
+                )
+                Spacer(modifier = Modifier.width(16.dp))
+            }
+            Text(
+                text = app.label,
+                style = MaterialTheme.typography.bodyLarge.copy(
+                    fontSize = 18.sp,
+                    fontWeight = FontWeight.Normal,
+                ),
+                color = MaterialTheme.colorScheme.onBackground,
+            )
+        }
+
+        DropdownMenu(
+            expanded = showMenu,
+            onDismissRequest = { showMenu = false },
+        ) {
+            DropdownMenuItem(
+                text = { Text("Hide") },
+                onClick = {
+                    showMenu = false
+                    onHide()
+                },
+            )
+        }
+    }
 }
