@@ -22,6 +22,7 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.eng.diraol.arami.core.ui.components.ClockDisplay
 import br.eng.diraol.arami.core.ui.components.DateDisplay
 import br.eng.diraol.arami.core.ui.components.WallpaperBackground
+import br.eng.diraol.arami.feature.home.components.QuickAccessBar
 
 @Composable
 fun HomeScreen(
@@ -48,10 +49,12 @@ fun HomeScreen(
                     )
                 },
         ) {
+            // Clock and date centered
             Column(
                 modifier = Modifier
                     .fillMaxSize()
-                    .padding(horizontal = 32.dp),
+                    .padding(horizontal = 32.dp)
+                    .padding(bottom = 100.dp),
                 verticalArrangement = Arrangement.Center,
                 horizontalAlignment = Alignment.Start,
             ) {
@@ -64,6 +67,15 @@ fun HomeScreen(
                     textColor = Color.White,
                 )
             }
+
+            // Quick access bar at bottom
+            QuickAccessBar(
+                phonePackage = uiState.defaultPhonePackage,
+                cameraPackage = uiState.defaultCameraPackage,
+                browserPackage = uiState.defaultBrowserPackage,
+                tintColor = Color.White,
+                modifier = Modifier.align(Alignment.BottomCenter),
+            )
         }
     }
 }

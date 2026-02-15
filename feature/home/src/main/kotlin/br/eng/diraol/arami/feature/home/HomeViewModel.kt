@@ -18,6 +18,9 @@ class HomeViewModel @Inject constructor(
         HomeUiState(
             clockStyle = settings.clockStyle,
             isMonochromeEnabled = settings.isMonochromeEnabled,
+            defaultPhonePackage = settings.defaultPhonePackage,
+            defaultCameraPackage = settings.defaultCameraPackage,
+            defaultBrowserPackage = settings.defaultBrowserPackage,
         )
     }.stateIn(
         scope = viewModelScope,
