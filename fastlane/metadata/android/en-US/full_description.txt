@@ -1,0 +1,14 @@
+Arami (from Guarani "gentle sky") is a free and open-source minimalist Android launcher designed for mindful phone usage.
+
+Features:
+- Clean text-only app list with optional icons
+- Niagara-style alphabet wave scrolling for fast app access
+- Monochrome mode for reduced visual stimulation
+- Android Private Space support (lock/unlock hidden apps)
+- Minimal home screen with clock and system wallpaper
+- Intuitive gestures: swipe up for apps, swipe down for notifications, double-tap to lock
+- Hide apps you don't want to see
+- Light, dark, and system theme modes with Material You support
+- No ads, no tracking, no data collection
+
+Arami is licensed under GPLv3 — your freedom is guaranteed.
