@@ -34,6 +34,7 @@ dependencies {
     implementation(project(":feature:applist"))
     implementation(project(":feature:settings"))
     implementation(project(":feature:privatespace"))
+    implementation(project(":feature:wellbeing"))
 
     implementation(libs.androidx.core.ktx)
     implementation(libs.androidx.activity.compose)

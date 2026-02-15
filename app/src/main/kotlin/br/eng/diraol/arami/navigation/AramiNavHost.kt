@@ -9,12 +9,14 @@ import br.eng.diraol.arami.feature.applist.AppListScreen
 import br.eng.diraol.arami.feature.home.HomeScreen
 import br.eng.diraol.arami.feature.privatespace.PrivateSpaceScreen
 import br.eng.diraol.arami.feature.settings.SettingsScreen
+import br.eng.diraol.arami.feature.wellbeing.ScreenTimeScreen
 
 object AramiDestinations {
     const val HOME = "home"
     const val APP_LIST = "app_list"
     const val SETTINGS = "settings"
     const val PRIVATE_SPACE = "private_space"
+    const val SCREEN_TIME = "screen_time"
 }
 
 @Composable
@@ -48,10 +50,18 @@ fun AramiNavHost(
         composable(AramiDestinations.SETTINGS) {
             SettingsScreen(
                 onBack = { navController.popBackStack() },
+                onOpenScreenTime = {
+                    navController.navigate(AramiDestinations.SCREEN_TIME)
+                },
             )
         }
         composable(AramiDestinations.PRIVATE_SPACE) {
             PrivateSpaceScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(AramiDestinations.SCREEN_TIME) {
+            ScreenTimeScreen(
                 onBack = { navController.popBackStack() },
             )
         }

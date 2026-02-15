@@ -3,6 +3,8 @@ package br.eng.diraol.arami.core.data.di
 import android.content.Context
 import androidx.room.Room
 import br.eng.diraol.arami.core.data.local.database.AramiDatabase
+import br.eng.diraol.arami.core.data.local.database.dao.AppBlockingConfigDao
+import br.eng.diraol.arami.core.data.local.database.dao.BlockingScheduleDao
 import br.eng.diraol.arami.core.data.local.database.dao.HiddenAppDao
 import dagger.Module
 import dagger.Provides
@@ -27,4 +29,12 @@ object DatabaseModule {
     @Provides
     fun provideHiddenAppDao(database: AramiDatabase): HiddenAppDao =
         database.hiddenAppDao()
+
+    @Provides
+    fun provideAppBlockingConfigDao(database: AramiDatabase): AppBlockingConfigDao =
+        database.appBlockingConfigDao()
+
+    @Provides
+    fun provideBlockingScheduleDao(database: AramiDatabase): BlockingScheduleDao =
+        database.blockingScheduleDao()
 }

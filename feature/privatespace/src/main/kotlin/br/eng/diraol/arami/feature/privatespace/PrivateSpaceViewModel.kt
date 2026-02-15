@@ -31,6 +31,6 @@ class PrivateSpaceViewModel @Inject constructor(
     }
 
     fun onAppClicked(app: AppInfo) {
-        launchApp(app)
+        viewModelScope.launch { launchApp(app, bypassBlock = true) }
     }
 }

@@ -41,6 +41,7 @@ import br.eng.diraol.arami.core.domain.model.ThemeMode
 @Composable
 fun SettingsScreen(
     onBack: () -> Unit = {},
+    onOpenScreenTime: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -132,6 +133,29 @@ fun SettingsScreen(
                     steps = 5,
                     modifier = Modifier.padding(horizontal = 16.dp),
                 )
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
+            // Wellbeing
+            item {
+                SettingsGroupHeader("Wellbeing")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onOpenScreenTime)
+                        .padding(vertical = 12.dp, horizontal = 8.dp),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically,
+                ) {
+                    Column {
+                        Text(text = "Screen Time", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            text = "View app usage and manage blocking",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
                 Spacer(modifier = Modifier.height(16.dp))
             }
         }
