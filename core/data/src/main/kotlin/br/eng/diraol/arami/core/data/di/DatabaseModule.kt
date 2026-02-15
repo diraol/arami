@@ -4,8 +4,10 @@ import android.content.Context
 import androidx.room.Room
 import br.eng.diraol.arami.core.data.local.database.AramiDatabase
 import br.eng.diraol.arami.core.data.local.database.dao.AppBlockingConfigDao
+import br.eng.diraol.arami.core.data.local.database.dao.AppFolderDao
 import br.eng.diraol.arami.core.data.local.database.dao.BlockingScheduleDao
 import br.eng.diraol.arami.core.data.local.database.dao.HiddenAppDao
+import br.eng.diraol.arami.core.data.local.database.dao.WidgetSlotDao
 import dagger.Module
 import dagger.Provides
 import dagger.hilt.InstallIn
@@ -37,4 +39,12 @@ object DatabaseModule {
     @Provides
     fun provideBlockingScheduleDao(database: AramiDatabase): BlockingScheduleDao =
         database.blockingScheduleDao()
+
+    @Provides
+    fun provideWidgetSlotDao(database: AramiDatabase): WidgetSlotDao =
+        database.widgetSlotDao()
+
+    @Provides
+    fun provideAppFolderDao(database: AramiDatabase): AppFolderDao =
+        database.appFolderDao()
 }

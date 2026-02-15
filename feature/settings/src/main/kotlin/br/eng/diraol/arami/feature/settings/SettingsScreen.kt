@@ -42,6 +42,8 @@ import br.eng.diraol.arami.core.domain.model.ThemeMode
 fun SettingsScreen(
     onBack: () -> Unit = {},
     onOpenScreenTime: () -> Unit = {},
+    onBackup: () -> Unit = {},
+    onRestore: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: SettingsViewModel = hiltViewModel(),
 ) {
@@ -151,6 +153,43 @@ fun SettingsScreen(
                         Text(text = "Screen Time", style = MaterialTheme.typography.bodyLarge)
                         Text(
                             text = "View app usage and manage blocking",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Spacer(modifier = Modifier.height(16.dp))
+            }
+
+            // Backup & Restore
+            item {
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+                SettingsGroupHeader("Data")
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onBackup)
+                        .padding(vertical = 12.dp, horizontal = 8.dp),
+                ) {
+                    Column {
+                        Text(text = "Backup Settings", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            text = "Export all settings, hidden apps, and schedules",
+                            style = MaterialTheme.typography.bodySmall,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        )
+                    }
+                }
+                Row(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .clickable(onClick = onRestore)
+                        .padding(vertical = 12.dp, horizontal = 8.dp),
+                ) {
+                    Column {
+                        Text(text = "Restore Settings", style = MaterialTheme.typography.bodyLarge)
+                        Text(
+                            text = "Import from a backup file",
                             style = MaterialTheme.typography.bodySmall,
                             color = MaterialTheme.colorScheme.onSurfaceVariant,
                         )
