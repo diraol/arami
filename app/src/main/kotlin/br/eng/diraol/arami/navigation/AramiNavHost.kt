@@ -1,0 +1,59 @@
+package br.eng.diraol.arami.navigation
+
+import androidx.compose.runtime.Composable
+import androidx.compose.ui.Modifier
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import br.eng.diraol.arami.feature.applist.AppListScreen
+import br.eng.diraol.arami.feature.home.HomeScreen
+import br.eng.diraol.arami.feature.privatespace.PrivateSpaceScreen
+import br.eng.diraol.arami.feature.settings.SettingsScreen
+
+object AramiDestinations {
+    const val HOME = "home"
+    const val APP_LIST = "app_list"
+    const val SETTINGS = "settings"
+    const val PRIVATE_SPACE = "private_space"
+}
+
+@Composable
+fun AramiNavHost(
+    navController: NavHostController,
+    modifier: Modifier = Modifier,
+) {
+    NavHost(
+        navController = navController,
+        startDestination = AramiDestinations.HOME,
+        modifier = modifier,
+    ) {
+        composable(AramiDestinations.HOME) {
+            HomeScreen(
+                onOpenAppDrawer = {
+                    navController.navigate(AramiDestinations.APP_LIST)
+                },
+                onOpenSettings = {
+                    navController.navigate(AramiDestinations.SETTINGS)
+                },
+            )
+        }
+        composable(AramiDestinations.APP_LIST) {
+            AppListScreen(
+                onBack = { navController.popBackStack() },
+                onOpenPrivateSpace = {
+                    navController.navigate(AramiDestinations.PRIVATE_SPACE)
+                },
+            )
+        }
+        composable(AramiDestinations.SETTINGS) {
+            SettingsScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+        composable(AramiDestinations.PRIVATE_SPACE) {
+            PrivateSpaceScreen(
+                onBack = { navController.popBackStack() },
+            )
+        }
+    }
+}
