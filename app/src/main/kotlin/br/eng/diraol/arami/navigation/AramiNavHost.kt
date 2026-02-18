@@ -37,6 +37,16 @@ fun AramiNavHost(
                 onOpenSettings = {
                     navController.navigate(AramiDestinations.SETTINGS)
                 },
+                onOpenScreenTime = {
+                    navController.navigate(AramiDestinations.SCREEN_TIME)
+                },
+                onOpenPrivateSpace = {
+                    navController.navigate(AramiDestinations.PRIVATE_SPACE)
+                },
+                onOpenNotifications = {
+                    // Open Android's notification shade - handled by AccessibilityService
+                    // This is a no-op here as it's handled by the accessibility service
+                },
             )
         }
         composable(AramiDestinations.APP_LIST) {

@@ -13,6 +13,8 @@ import androidx.compose.foundation.layout.systemBarsPadding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
+import androidx.compose.material3.DropdownMenu
+import androidx.compose.material3.DropdownMenuItem
 import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.HorizontalDivider
 import androidx.compose.material3.Icon
@@ -26,6 +28,9 @@ import androidx.compose.material3.Text
 import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.getValue
+import androidx.compose.runtime.mutableStateOf
+import androidx.compose.runtime.remember
+import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.text.font.FontWeight
@@ -35,6 +40,8 @@ import androidx.hilt.navigation.compose.hiltViewModel
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.eng.diraol.arami.core.domain.model.AppListDisplayMode
 import br.eng.diraol.arami.core.domain.model.ClockStyle
+import br.eng.diraol.arami.core.domain.model.GestureAction
+import br.eng.diraol.arami.core.domain.model.GestureType
 import br.eng.diraol.arami.core.domain.model.ThemeMode
 
 @OptIn(ExperimentalMaterial3Api::class)
@@ -116,6 +123,21 @@ fun SettingsScreen(
                     checked = settings.isMonochromeEnabled,
                     onCheckedChange = viewModel::updateMonochromeEnabled,
                 )
+                HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
+            }
+
+            // Gestures
+            item {
+                SettingsGroupHeader("Home Screen Gestures")
+                GestureType.entries.forEach { gestureType ->
+                    GestureSettingItem(
+                        gestureType = gestureType,
+                        currentAction = settings.gestures[gestureType] ?: GestureAction.NONE,
+                        onActionSelected = { action ->
+                            viewModel.updateGestureAction(gestureType, action)
+                        },
+                    )
+                }
                 HorizontalDivider(modifier = Modifier.padding(vertical = 8.dp))
             }
 
@@ -202,6 +224,48 @@ fun SettingsScreen(
 }
 
 @Composable
+private fun GestureSettingItem(
+    gestureType: GestureType,
+    currentAction: GestureAction,
+    onActionSelected: (GestureAction) -> Unit,
+) {
+    var expanded by remember { mutableStateOf(false) }
+
+    Row(
+        modifier = Modifier
+            .fillMaxWidth()
+            .clickable { expanded = true }
+            .padding(vertical = 12.dp, horizontal = 8.dp),
+        horizontalArrangement = Arrangement.SpaceBetween,
+        verticalAlignment = Alignment.CenterVertically,
+    ) {
+        Column(modifier = Modifier.weight(1f)) {
+            Text(text = gestureType.displayName(), style = MaterialTheme.typography.bodyLarge)
+            Text(
+                text = currentAction.displayName(),
+                style = MaterialTheme.typography.bodySmall,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+            )
+        }
+
+        DropdownMenu(
+            expanded = expanded,
+            onDismissRequest = { expanded = false },
+        ) {
+            GestureAction.entries.forEach { action ->
+                DropdownMenuItem(
+                    text = { Text(action.displayName()) },
+                    onClick = {
+                        onActionSelected(action)
+                        expanded = false
+                    },
+                )
+            }
+        }
+    }
+}
+
+@Composable
 private fun SettingsGroupHeader(title: String) {
     Text(
         text = title,
@@ -278,4 +342,24 @@ private fun ClockStyle.displayName(): String = when (this) {
 private fun AppListDisplayMode.displayName(): String = when (this) {
     AppListDisplayMode.TEXT_ONLY -> "Text Only"
     AppListDisplayMode.ICON_AND_TEXT -> "Icon + Text"
+}
+
+private fun GestureType.displayName(): String = when (this) {
+    GestureType.SWIPE_UP -> "Swipe Up"
+    GestureType.SWIPE_DOWN -> "Swipe Down"
+    GestureType.DOUBLE_TAP -> "Double Tap"
+    GestureType.LONG_PRESS -> "Long Press"
+    GestureType.SWIPE_LEFT -> "Swipe Left"
+    GestureType.SWIPE_RIGHT -> "Swipe Right"
+}
+
+private fun GestureAction.displayName(): String = when (this) {
+    GestureAction.OPEN_APP_DRAWER -> "Open App Drawer"
+    GestureAction.OPEN_SETTINGS -> "Open Settings"
+    GestureAction.OPEN_NOTIFICATIONS -> "Open Notifications"
+    GestureAction.LOCK_SCREEN -> "Lock Screen"
+    GestureAction.OPEN_SCREEN_TIME -> "Open Screen Time"
+    GestureAction.OPEN_PRIVATE_SPACE -> "Open Private Space"
+    GestureAction.TOGGLE_FLASHLIGHT -> "Toggle Flashlight"
+    GestureAction.NONE -> "None"
 }

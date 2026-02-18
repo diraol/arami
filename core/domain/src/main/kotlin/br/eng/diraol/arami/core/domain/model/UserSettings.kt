@@ -9,6 +9,7 @@ data class UserSettings(
     val defaultPhonePackage: String? = null,
     val defaultCameraPackage: String? = null,
     val defaultBrowserPackage: String? = null,
+    val gestures: Map<GestureType, GestureAction> = DEFAULT_GESTURES,
 )
 
 enum class ThemeMode {

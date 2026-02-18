@@ -3,6 +3,8 @@ package br.eng.diraol.arami.core.data.repository
 import br.eng.diraol.arami.core.data.local.datastore.SettingsDataStore
 import br.eng.diraol.arami.core.domain.model.AppListDisplayMode
 import br.eng.diraol.arami.core.domain.model.ClockStyle
+import br.eng.diraol.arami.core.domain.model.GestureAction
+import br.eng.diraol.arami.core.domain.model.GestureType
 import br.eng.diraol.arami.core.domain.model.ThemeMode
 import br.eng.diraol.arami.core.domain.model.UserSettings
 import br.eng.diraol.arami.core.domain.repository.SettingsRepository
@@ -40,4 +42,7 @@ class SettingsRepositoryImpl @Inject constructor(
 
     override suspend fun updateDefaultBrowserPackage(packageName: String?) =
         settingsDataStore.updateDefaultBrowserPackage(packageName)
+
+    override suspend fun updateGestureAction(gestureType: GestureType, action: GestureAction) =
+        settingsDataStore.updateGestureAction(gestureType, action)
 }

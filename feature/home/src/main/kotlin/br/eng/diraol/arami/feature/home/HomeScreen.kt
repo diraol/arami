@@ -22,16 +22,34 @@ import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import br.eng.diraol.arami.core.ui.components.ClockDisplay
 import br.eng.diraol.arami.core.ui.components.DateDisplay
 import br.eng.diraol.arami.core.ui.components.WallpaperBackground
+import br.eng.diraol.arami.feature.home.components.NotificationPreviewList
 import br.eng.diraol.arami.feature.home.components.QuickAccessBar
 
 @Composable
 fun HomeScreen(
     onOpenAppDrawer: () -> Unit = {},
     onOpenSettings: () -> Unit = {},
+    onOpenScreenTime: () -> Unit = {},
+    onOpenPrivateSpace: () -> Unit = {},
+    onOpenNotifications: () -> Unit = {},
     modifier: Modifier = Modifier,
     viewModel: HomeViewModel = hiltViewModel(),
 ) {
     val uiState by viewModel.uiState.collectAsStateWithLifecycle()
+
+    // Gesture action mapper
+    fun handleGestureAction(action: br.eng.diraol.arami.core.domain.model.GestureAction) {
+        when (action) {
+            br.eng.diraol.arami.core.domain.model.GestureAction.OPEN_APP_DRAWER -> onOpenAppDrawer()
+            br.eng.diraol.arami.core.domain.model.GestureAction.OPEN_SETTINGS -> onOpenSettings()
+            br.eng.diraol.arami.core.domain.model.GestureAction.OPEN_SCREEN_TIME -> onOpenScreenTime()
+            br.eng.diraol.arami.core.domain.model.GestureAction.OPEN_PRIVATE_SPACE -> onOpenPrivateSpace()
+            br.eng.diraol.arami.core.domain.model.GestureAction.OPEN_NOTIFICATIONS -> onOpenNotifications()
+            br.eng.diraol.arami.core.domain.model.GestureAction.LOCK_SCREEN -> viewModel.lockScreen()
+            br.eng.diraol.arami.core.domain.model.GestureAction.TOGGLE_FLASHLIGHT -> viewModel.toggleFlashlight()
+            br.eng.diraol.arami.core.domain.model.GestureAction.NONE -> { /* Do nothing */ }
+        }
+    }
 
     WallpaperBackground(modifier = modifier) {
         Box(
@@ -40,12 +58,34 @@ fun HomeScreen(
                 .systemBarsPadding()
                 .pointerInput(Unit) {
                     detectVerticalDragGestures { _, dragAmount ->
-                        if (dragAmount < -80) onOpenAppDrawer()
+                        when {
+                            dragAmount < -80 -> {
+                                // Swipe up
+                                uiState.gestures[br.eng.diraol.arami.core.domain.model.GestureType.SWIPE_UP]?.let {
+                                    handleGestureAction(it)
+                                }
+                            }
+                            dragAmount > 80 -> {
+                                // Swipe down
+                                uiState.gestures[br.eng.diraol.arami.core.domain.model.GestureType.SWIPE_DOWN]?.let {
+                                    handleGestureAction(it)
+                                }
+                            }
+                        }
                     }
                 }
                 .pointerInput(Unit) {
                     detectTapGestures(
-                        onLongPress = { onOpenSettings() },
+                        onLongPress = {
+                            uiState.gestures[br.eng.diraol.arami.core.domain.model.GestureType.LONG_PRESS]?.let {
+                                handleGestureAction(it)
+                            }
+                        },
+                        onDoubleTap = {
+                            uiState.gestures[br.eng.diraol.arami.core.domain.model.GestureType.DOUBLE_TAP]?.let {
+                                handleGestureAction(it)
+                            }
+                        },
                     )
                 },
         ) {
@@ -66,6 +106,16 @@ fun HomeScreen(
                 DateDisplay(
                     textColor = Color.White,
                 )
+
+                // Notification previews below clock/date
+                if (uiState.isNotificationListenerConnected && uiState.recentNotifications.isNotEmpty()) {
+                    Spacer(modifier = Modifier.height(32.dp))
+                    NotificationPreviewList(
+                        notifications = uiState.recentNotifications,
+                        onNotificationClicked = viewModel::onNotificationClicked,
+                        tintColor = Color.White,
+                    )
+                }
             }
 
             // Quick access bar at bottom

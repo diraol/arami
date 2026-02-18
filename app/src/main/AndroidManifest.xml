@@ -5,9 +5,7 @@
     <uses-permission android:name="android.permission.ACCESS_HIDDEN_PROFILES" />
     <uses-permission android:name="android.permission.PACKAGE_USAGE_STATS"
         tools:ignore="ProtectedPermissions" />
-
-    <!-- tools namespace for manifest -->
-    <!-- Note: PACKAGE_USAGE_STATS requires user to grant access in Settings -->
+    <uses-permission android:name="android.permission.READ_CONTACTS" />
 
     <application
         android:name=".AramiApplication"
@@ -31,6 +29,15 @@
                 <category android:name="android.intent.category.DEFAULT" />
             </intent-filter>
         </activity>
+
+        <service
+            android:name="br.eng.diraol.arami.core.systemapi.notification.AramiNotificationListener"
+            android:exported="true"
+            android:permission="android.permission.BIND_NOTIFICATION_LISTENER_SERVICE">
+            <intent-filter>
+                <action android:name="android.service.notification.NotificationListenerService" />
+            </intent-filter>
+        </service>
 
     </application>
 

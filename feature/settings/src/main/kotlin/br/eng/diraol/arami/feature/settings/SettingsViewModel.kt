@@ -4,6 +4,8 @@ import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import br.eng.diraol.arami.core.domain.model.AppListDisplayMode
 import br.eng.diraol.arami.core.domain.model.ClockStyle
+import br.eng.diraol.arami.core.domain.model.GestureAction
+import br.eng.diraol.arami.core.domain.model.GestureType
 import br.eng.diraol.arami.core.domain.model.ThemeMode
 import br.eng.diraol.arami.core.domain.repository.SettingsRepository
 import br.eng.diraol.arami.core.domain.usecase.GetSettingsUseCase
@@ -46,5 +48,9 @@ class SettingsViewModel @Inject constructor(
 
     fun updateFontSize(size: Float) {
         viewModelScope.launch { settingsRepository.updateFontSize(size) }
+    }
+
+    fun updateGestureAction(gestureType: GestureType, action: GestureAction) {
+        viewModelScope.launch { settingsRepository.updateGestureAction(gestureType, action) }
     }
 }
