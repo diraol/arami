@@ -1,1 +1,32 @@
-Initial release of Arami Launcher.
+Initial release of Arami Launcher v1.0.0:
+
+<b>Core Launcher:</b>
+• Text-based app list with alphabet wave scrolling
+• Monochrome mode for reduced visual stimulation
+• Private Space support for Android 15+
+• Customizable gestures (6 types, 8 actions)
+• Hide apps feature
+• Smart app search with fuzzy matching
+
+<b>Digital Wellbeing:</b>
+• App usage tracking and statistics
+• Scheduled app blocking with time windows
+• Mindful launch delays for intentional usage
+• Focus mode to block multiple apps
+
+<b>Customization:</b>
+• Widget support on home screen
+• Folder organization with custom names/colors
+• Icon pack support
+• Custom themes with Material You
+• Quick access bar (3 shortcuts)
+• Multiple clock styles
+• App renaming
+• Backup and restore
+
+<b>Additional:</b>
+• Notification previews on home screen
+• Contact search integration
+• System wallpaper support
+• Light/dark/system themes
+• No ads, no tracking, 100% open source (GPLv3)

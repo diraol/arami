@@ -1,14 +1,48 @@
-Arami (from Guarani "gentle sky") is a free and open-source minimalist Android launcher designed for mindful phone usage.
+Arami (from Guarani "gentle sky") is a free and open-source minimalist Android launcher designed for mindful phone usage and digital wellbeing.
 
-Features:
-- Clean text-only app list with optional icons
-- Niagara-style alphabet wave scrolling for fast app access
-- Monochrome mode for reduced visual stimulation
-- Android Private Space support (lock/unlock hidden apps)
-- Minimal home screen with clock and system wallpaper
-- Intuitive gestures: swipe up for apps, swipe down for notifications, double-tap to lock
-- Hide apps you don't want to see
-- Light, dark, and system theme modes with Material You support
-- No ads, no tracking, no data collection
+<b>Core Features:</b>
 
-Arami is licensed under GPLv3 — your freedom is guaranteed.
+• <b>Clean Interface</b>: Text-only or icon+text app list with Niagara-style alphabet wave scrolling for fast access
+• <b>Monochrome Mode</b>: Optional grayscale rendering to reduce visual stimulation and promote focus
+• <b>Customizable Gestures</b>: Configure 6 gestures (swipe up/down/left/right, double tap, long press) with 8 actions (open apps, settings, notifications, lock screen, flashlight, etc.)
+• <b>Private Space</b>: Full Android 15+ Private Space integration with secure lock/unlock for work-life separation
+
+<b>Digital Wellbeing:</b>
+
+• <b>Usage Tracking</b>: Monitor time spent in each app with detailed statistics
+• <b>App Blocking</b>: Schedule blocking for distracting apps with customizable time windows
+• <b>Mindful Delays</b>: Add intentional delays before launching specific apps to encourage conscious usage
+• <b>Focus Mode</b>: Temporarily block multiple apps to maintain concentration
+
+<b>Customization:</b>
+
+• <b>Widgets</b>: Add widgets to your home screen for quick information access
+• <b>Folders</b>: Organize apps into folders with custom names and colors
+• <b>Icon Packs</b>: Support for third-party icon packs to personalize your launcher
+• <b>Themes</b>: Light, dark, and system modes with Material You dynamic colors
+• <b>Quick Access Bar</b>: Configurable shortcuts for your 3 most-used apps
+• <b>Clock Styles</b>: Multiple clock formats (digital large/minimal, analog)
+• <b>App Renaming</b>: Customize app labels to your preference
+• <b>Backup & Restore</b>: Export and import your launcher configuration
+
+<b>Additional Features:</b>
+
+• <b>Notification Previews</b>: View recent notifications on home screen
+• <b>Hide Apps</b>: Remove unwanted apps from your drawer (still searchable)
+• <b>Smart Search</b>: Instant app search with fuzzy matching
+• <b>System Wallpaper</b>: Uses your device wallpaper for a personalized touch
+• <b>Contact Search</b>: Quickly find and call contacts from the launcher
+
+<b>Privacy & Freedom:</b>
+
+- 100% open source (GPLv3 license)
+- No ads, no tracking, no analytics
+- All data stored locally on your device
+- No internet permissions required
+- No proprietary dependencies
+
+<b>Requirements:</b>
+
+Android 15+ (API 35+) for full feature support including Private Space
+
+Arami is perfect for anyone seeking a distraction-free phone experience, digital minimalism, or enhanced privacy. Your freedom is guaranteed.

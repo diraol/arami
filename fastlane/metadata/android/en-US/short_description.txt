@@ -1,1 +1,1 @@
-A minimalist, open-source Android launcher for mindful phone usage.
+Minimalist launcher with gestures, monochrome mode, digital wellbeing, and Private Space
